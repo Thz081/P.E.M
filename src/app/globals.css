@@ -67,12 +67,16 @@
 html,body{background:var(--ink)}
 .workspace,.main-content,.chat-panel,.chat-message,.folder-body,.tutor-layout>*{min-width:0}
 .chat-message{max-width:100%;overflow-wrap:anywhere}
-.chat-message table{display:block;max-width:100%;overflow-x:auto;white-space:normal}
+.chat-message div:has(>table){max-height:none!important;height:auto!important;overflow-x:auto!important;overflow-y:visible!important;max-width:100%;-webkit-overflow-scrolling:touch}
+.chat-message table{display:table;width:100%;min-width:520px;border-collapse:collapse;white-space:normal}
+.chat-message th,.chat-message td{padding:8px 10px;vertical-align:top;text-align:left;overflow-wrap:normal;word-break:normal;hyphens:auto}
+.chat-message th{white-space:nowrap}
 .chat-message pre{max-width:100%;overflow-x:auto}
 .chat-message [class*="overflow"]{max-width:100%}
 .resource-list h2 svg{display:inline-block;vertical-align:-3px;margin:0 6px 0 0;color:var(--gold)}
 @media(max-width:760px){
- .chat-message table{font-size:12px}
+ .chat-message table{font-size:13px;min-width:480px}
+ .chat-message th,.chat-message td{padding:7px 8px}
  .folders{grid-template-columns:1fr 1fr;gap:10px}
  .folder{padding:14px}.folder span{font-size:22px}.folder b{font-size:15px}.folder small{font-size:11px}
  .folder-body>h2{font-size:22px}
