@@ -2,6 +2,7 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
 import type { Identity } from '../identity';
+import {readSession,TURMA_COOKIE} from './turma';
 export const UPSTREAM='https://pem-monarcas-estudos.tacyohenrique07.chatgpt.site';
 export const configured=()=>Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.IDENTITY_HMAC_KEY);
 export async function supabaseSession(){
@@ -14,6 +15,7 @@ export async function supabaseSession(){
  });
 }
 export async function getIdentity():Promise<Identity|null>{
+ const turma=readSession((await cookies()).get(TURMA_COOKIE)?.value);if(turma)return turma;
  if(configured()){
   try {const db=await supabaseSession();const {data:{user}}=await db.auth.getUser();if(user){const {data:profile}=await db.from('profiles').select('active,role,display_name,avatar').eq('id',user.id).maybeSingle();if(!profile?.active)return null;return {id:user.id,kind:'student',label:profile.display_name,role:profile.role,avatar:profile.avatar};}} catch {return null;}
  }
