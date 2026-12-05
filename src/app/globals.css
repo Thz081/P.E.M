@@ -95,3 +95,13 @@ html,body{background:var(--ink)}
  .plan-form>div{grid-template-columns:1fr!important}
  .primary-link{max-width:100%}
 }
+
+/* Aulas bloqueadas para visitantes */
+.call.locked .call-main img,.call.locked .call-main .call-ph{filter:blur(7px) brightness(.45);transform:scale(1.05)}
+.call.locked .call-tile img,.call.locked .call-tile .call-ph{filter:blur(3px) brightness(.5)}
+.call-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;color:#f0ede5}
+.call-lock-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(217,178,111,.15);border:1px solid #d9b26f;color:#d9b26f;margin-bottom:6px}
+.call-lock b{font-family:Georgia,serif;font-size:24px;font-weight:400}.call-lock p{margin:0 0 10px;font-size:14px;color:#c9c2b4}
+.tile-lock{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#d9b26f}
+.call-card svg{color:#d9b26f}
+@media(max-width:760px){.call.locked .call-main figcaption{top:8px;bottom:auto}.call-lock{gap:4px;padding:34px 10px 10px}.call-lock-icon{width:40px;height:40px;margin-bottom:2px}.call-lock-icon svg{width:18px;height:18px}.call-lock b{font-size:17px}.call-lock p{font-size:11px;margin-bottom:6px}.call-lock .primary-link{padding:7px 12px;font-size:12px}.tile-lock{top:4px;right:4px;width:20px;height:20px}.tile-lock svg{width:11px;height:11px}}
