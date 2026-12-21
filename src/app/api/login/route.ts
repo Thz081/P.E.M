@@ -3,6 +3,7 @@ import {json,readJson} from '@/lib/server/http';
 import {adminDb,adminEmail,adminIdentifier,identifier,technicalEmail} from '@/lib/server/admin';
 import {rateLimit} from '@/lib/server/security';
 import {cookies} from 'next/headers';
+import {turmaConfigured,findStudent,sessionToken,cookieOptions,TURMA_COOKIE,tooManyAttempts} from '@/lib/server/turma';
 export async function POST(req:Request){
  try{
    const invalid='Confira a matrícula e a senha.';
@@ -18,6 +19,15 @@ export async function POST(req:Request){
     const db=await supabaseSession();const {error}=await db.auth.signInWithPassword({email:adminEmail(matricula),password:senha});
     if(error)return json({error:invalid},401);
    (await cookies()).delete('pem_session');return json({ok:true,area:'admin'});
+  }
+  if(turmaConfigured()){
+   const ip=(req.headers.get('x-forwarded-for')||'').split(',')[0].trim()||'local';
+   if(tooManyAttempts('ip:'+ip,20)||tooManyAttempts('m:'+matricula))return json({error:'Muitas tentativas. Espere alguns minutos e tente de novo.'},429);
+   let found;
+   try{found=await findStudent(String(matricula),senha);}catch{return json({error:'Não foi possível conferir o acesso agora. Tente novamente.'},503);}
+   if(!found)return json({error:'Confira a matrícula e a data de nascimento.'},401);
+   const jar=await cookies();jar.delete('pem_session');jar.set(TURMA_COOKIE,sessionToken(found),cookieOptions);
+   return json({ok:true});
   }
   if(configured()){
    const {data:roster,error:lookupError}=await adminDb().from('roster').select('user_id').eq('identifier',identifier(matricula)).maybeSingle();
