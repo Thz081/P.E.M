@@ -37,6 +37,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "check:content": "node scripts/check-content.mjs",
+    "check:curriculum": "node scripts/check-curriculum.mjs",
     "test:e2e": "playwright test",
     "lint": "biome lint src scripts tests"
   },

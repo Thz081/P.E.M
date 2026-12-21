@@ -10,7 +10,7 @@ const manifest = resolve(privateRoot, 'manifest.json');
 const output = resolve(privateRoot, 'curriculum-map.json');
 const assadRoot = resolve(root, '..', 'conteudos assad');
 const prefix = 'CONTEUDOS FERRETO PARA ALIMENTAR IA/';
-const normal = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+import { normal, validateCurriculum } from './validate-curriculum.mjs';
 const courseImages = [
  ['Português','portugues organizacao','0046',['Figuras de Linguagem']],
  ['Português','portugues organizacao','0047',['Termos da Sintaxe 2','Orações Coordenadas','Orações Subordinadas Substantivas','Orações Subordinadas Adjetivas','Orações Subordinadas Adverbiais','Orações Reduzidas','Funções do Que e do Se','Regência Verbal e Nominal']],
@@ -219,5 +219,6 @@ const result={version:2,manifestSha256:createHash('sha256').update(raw).digest('
  progressTopics:assadProgressTopics.map(([subject,title,page])=>({subject,title,page,source:assadProgressSource})),
  incidenceReferences:assadCharts.map(([subject,title,percent,part])=>({subject,title,percent,source:`MAPA DE INCIDENCIAS_compressed-${part}.docx`,period:'até ENEM 2025',kind:'estimativa_Assad'})),
  groups,documents};
+validateCurriculum(result);
 mkdirSync(dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result.summary));

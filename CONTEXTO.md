@@ -99,3 +99,7 @@ docs/GUIA-PROFESSOR.txt: história da Ordem da Fênix, propósito, todas as áre
 5. Provisionar turma/admin apenas após obter os dados corretos; depois curadoria/benchmark IA, mais questões e simulados.
 
 Ambiente: Windows PowerShell; Node22. Python em C:/Users/Th7/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe. npm ci/build/start. Não misturar segredos, PDFs nem listas de alunos no repo. Servidor de validação parado ao fechar esta sessão; não presumir processos antigos ativos. Cota consultada no fechamento: 6% da janela5h e85% semanal restantes; valores mudam. Retomar pelo código e evidências, sem refazer o projeto.
+
+## Validação do mapa curricular · P16 (#5)
+
+Após `npm ci`, execute `npm run check:curriculum` com Node.js 22. A amostra sintética tem um grupo, um documento vinculado e um pendente. O teste também rejeita duplicatas, identificadores vazios, referências inválidas e totais divergentes. Só os totais aparecem na saída. Os originais ficam fora do Git e a revisão pedagógica de P16 segue aberta.
