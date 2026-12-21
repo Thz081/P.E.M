@@ -151,3 +151,7 @@ Atualizado em 22/09/2026. Leia este arquivo antes de alterar o projeto.
 - Trabalho em curso após P08a: favicon e robustez da redação corrigidos; painel /admin, recuperação, perfil e redações no banco implementados. E2E real com duas contas temporárias passou (ativação concorrente/expirada, login, admin, perfil, isolamento, compartilhamento/revogação/exclusão/desativação); fixtures removidas. Não confundir com importação da turma real.
 - Piloto IA em implementação, ainda NÃO liberado: provedor Cloudflare, validação de citações/feedback sem nota e migração ai_budget_ledger aplicada. Lote privado revisado: ../analise/acervo/review/pilot-reviewed.json (6 páginas de 2 PDFs); ainda falta indexar e testar geração. Continuar a partir do código e logs de teste, atualizando STATUS/Kanban ao fechar etapas.
 - Histórico longo opcional: ../CONTEXTO-COMPLETO-PEM.md; o código e testes prevalecem sobre textos antigos.
+
+## Validação do mapa curricular · P16 (#5)
+
+Após `npm ci`, execute `npm run check:curriculum` com Node.js 22. A amostra sintética tem um grupo, um documento vinculado e um pendente. O teste também rejeita duplicatas, identificadores vazios, referências inválidas e totais divergentes. Só os totais aparecem na saída. Os originais ficam fora do Git e a revisão pedagógica de P16 segue aberta.

@@ -109,3 +109,7 @@ Sprint atual: **1 — base e experiência**, com preparação do Sprint 2. Atual
 ## Definição de pronto
 
 Código salvo + teste correspondente passando + fluxo visível conferido + impacto e limitações registrados + sem segredos/arquivos privados no diff + commit identificável. “Publicado” só depois da checagem pública. “IA ativa” só depois de resposta real validada, nunca apenas pela existência de interface.
+
+## Validação do mapa curricular · P16 (#5)
+
+Após `npm ci`, execute `npm run check:curriculum` com Node.js 22. A amostra sintética tem um grupo, um documento vinculado e um pendente. O teste também rejeita duplicatas, identificadores vazios, referências inválidas e totais divergentes. Só os totais aparecem na saída. Os originais ficam fora do Git e a revisão pedagógica de P16 segue aberta.

@@ -31,3 +31,7 @@ api/index.js contém a versão empacotada da interface e dos conteúdos. As rota
 Verifique login, logout, proteção de /api/data, imagens, matérias, filtros, correção de exercícios, flashcards, anotações, ENEM e telas de celular. A publicação não altera o PDF já entregue. Para reverter, restaure uma versão anterior validada pelo histórico do GitHub ou pelos deployments da Vercel.
 
 As questões do caderno mantêm identificação de ano/aplicação e página do arquivo fornecido. Videoaulas mantêm crédito e abrem nos canais originais. Explicações e comentários de revisão do portal não são apresentados como material oficial dos professores ou do Inep.
+
+## Validação do mapa curricular · P16 (#5)
+
+Após `npm ci`, execute `npm run check:curriculum` com Node.js 22. A amostra sintética tem um grupo, um documento vinculado e um pendente. O teste também rejeita duplicatas, identificadores vazios, referências inválidas e totais divergentes. Só os totais aparecem na saída. Os originais ficam fora do Git e a revisão pedagógica de P16 segue aberta.
